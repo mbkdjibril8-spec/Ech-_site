@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Inscription{% endblock %}
+{% block cta %}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <span class="tag tag--dark">Inscription{% if cohorte %} · {{ cohorte.nom }}{% endif %}</span>
+    <h1 class="display">Réservez votre place</h1>
+    <p class="lead">{% if cohorte and not cohorte.date_debut %}La date de rentrée de la {{ cohorte.nom }} sera annoncée prochainement : pré-inscrivez-vous pour être prévenu en priorité. {% endif %}Remplissez ce formulaire : notre équipe vous rappelle pour confirmer votre inscription et le règlement des frais{% if cohorte %} ({{ cohorte.taux_frais_inscription|floatformat:"-2" }} % du coût total, déduits du solde){% endif %}.</p>
+  </div>
+</section>
+
+<section class="section section--dark section--flush">
+  <div class="container formwrap">
+    <form method="post" class="form" novalidate>
+      {% csrf_token %}
+      {% for error in form.non_field_errors %}<p class="flash flash--error">{{ error }}</p>{% endfor %}
+      <div class="form__grid">
+        {% include "partials/field.html" with field=form.prenom %}
+        {% include "partials/field.html" with field=form.nom %}
+        {% include "partials/field.html" with field=form.telephone %}
+        {% include "partials/field.html" with field=form.email %}
+        {% include "partials/field.html" with field=form.formation wide=True %}
+        {% include "partials/field.html" with field=form.profil %}
+        {% include "partials/field.html" with field=form.modalite %}
+        {% include "partials/field.html" with field=form.message wide=True %}
+      </div>
+      <div class="hp" aria-hidden="true">{{ form.site_web }}</div>
+      <button class="btn btn--lime" type="submit">Envoyer ma demande</button>
+    </form>
+
+    <aside class="formaside">
+      <h2>Plus rapide ?</h2>
+      <p>Écrivez-nous directement sur WhatsApp ou appelez-nous.</p>
+      <a class="btn btn--ghost btn--block" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener">WhatsApp · {{ site.telephone_principal }}</a>
+      <p class="formaside__small">{{ site.telephone_principal }}{% if site.telephone_secondaire %} / {{ site.telephone_secondaire }}{% endif %}<br>{{ site.email }}<br>{{ site.adresse }}</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

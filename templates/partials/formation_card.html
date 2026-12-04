@@ -1,0 +1,14 @@
+{% load humanize %}
+<a class="card card--formation reveal" href="{{ formation.get_absolute_url }}" data-secteur="{{ formation.secteur.slug }}">
+  <div class="card__top">
+    <span class="card__num">{{ formation.ordre|stringformat:"02d" }}</span>
+    {% if formation.est_nouveau %}<span class="tag tag--lime">Nouveau</span>{% endif %}
+  </div>
+  <h3>{{ formation.titre }}</h3>
+  <p class="card__meta">{{ formation.duree_mois }} mois · {{ formation.volume_horaire }} h · {{ formation.seances_par_semaine }} séances / semaine</p>
+  <p class="card__price">
+    <span>À partir de</span>
+    <strong>{{ formation.prix_etudiant|intcomma }} FCFA</strong>{% if formation.tarif_mensuel %}<small> / mois</small>{% endif %}
+  </p>
+  <span class="card__arrow" aria-hidden="true">→</span>
+</a>

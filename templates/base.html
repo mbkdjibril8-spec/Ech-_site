@@ -1,0 +1,99 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Formations professionnelles à Keur Massar et en ligne{% endblock %} | {{ site.nom }}</title>
+  <meta name="description" content="{% block description %}{{ site.nom }} : formations accélérées en comptabilité, fiscalité, logiciels de gestion, bureautique et digital. En ligne ou en présentiel à Keur Massar.{% endblock %}">
+  <meta property="og:title" content="{{ site.nom }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/photo-7.jpg' %}">
+  <meta name="theme-color" content="#04200f">
+  <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="{% url 'core:accueil' %}" aria-label="{{ site.nom }} — accueil">
+      <img src="{% static 'img/logo.png' %}" alt="" width="512" height="512">
+      <span>Echelonne<br><small>Sénégal</small></span>
+    </a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    <nav class="nav__menu" id="menu" aria-label="Navigation principale">
+      {% with name=request.resolver_match.view_name %}
+      <a href="{% url 'core:accueil' %}" {% if name == 'core:accueil' %}aria-current="page"{% endif %}>Accueil</a>
+      <a href="{% url 'formations:catalogue' %}" {% if 'formations' in name %}aria-current="page"{% endif %}>Formations</a>
+      <a href="{% url 'core:a_propos' %}" {% if name == 'core:a_propos' %}aria-current="page"{% endif %}>À propos</a>
+      <a href="{% url 'core:temoignages' %}" {% if name == 'core:temoignages' %}aria-current="page"{% endif %}>Témoignages</a>
+      <a href="{% url 'inscriptions:contact' %}" {% if name == 'inscriptions:contact' %}aria-current="page"{% endif %}>Contact</a>
+      {% endwith %}
+      <a class="btn btn--lime nav__cta" href="{% url 'inscriptions:inscription' %}">S'inscrire</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    {% if messages %}
+      <div class="container flash-zone">
+        {% for message in messages %}<p class="flash flash--{{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block cta %}
+  <section class="cta">
+    <div class="container cta__inner">
+      <h2 class="display">Prêt à monter<br>d'un échelon ?</h2>
+      <div class="cta__actions">
+        <a class="btn btn--dark" href="{% url 'inscriptions:inscription' %}">Réserver ma place</a>
+        <a class="btn btn--ghost-dark" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  {% endblock %}
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__brand">
+        <img src="{% static 'img/logo.png' %}" alt="" width="512" height="512">
+        <span>Echelonne<br>Sénégal</span>
+      </div>
+      <div class="footer__grid">
+        <address>
+          {{ site.adresse }}<br><br>
+          <a href="{{ site.tel_principal_url }}">{{ site.telephone_principal }}</a>{% if site.telephone_secondaire %} / {{ site.telephone_secondaire }}{% endif %}<br>
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </address>
+        <nav aria-label="Pied de page">
+          <a href="{% url 'core:accueil' %}">Accueil</a>
+          <a href="{% url 'formations:catalogue' %}">Formations</a>
+          <a href="{% url 'core:a_propos' %}">À propos</a>
+          <a href="{% url 'core:temoignages' %}">Témoignages</a>
+          <a href="{% url 'inscriptions:contact' %}">Contact</a>
+        </nav>
+        <nav aria-label="Réseaux">
+          <a href="{{ site.whatsapp_url }}" target="_blank" rel="noopener">WhatsApp</a>
+          {% if site.facebook %}<a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a>{% endif %}
+          {% if site.instagram %}<a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+          {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+          {% if site.tiktok %}<a href="{{ site.tiktok }}" target="_blank" rel="noopener">TikTok</a>{% endif %}
+        </nav>
+        <p class="footer__legal">© {% now "Y" %} {{ site.nom }}.<br>Attestation de participation délivrée en fin de formation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 0 1-12.400 7.500L3 21l2-5.400A8.500 8.500 0 1 1 21 11.500Z"/><path d="M8.500 11.500h.01M12 11.500h.01M15.500 11.500h.01"/></svg>
+  </a>
+
+  <script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>

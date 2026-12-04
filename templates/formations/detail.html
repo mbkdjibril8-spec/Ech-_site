@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Formation {{ formation.titre }}{% endblock %}
+{% block description %}{{ formation.objectif|truncatechars:155 }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <a class="back" href="{% url 'formations:catalogue' %}?secteur={{ formation.secteur.slug }}">← {{ formation.secteur.nom }}</a>
+    <h1 class="display">{{ formation.titre }}{% if formation.est_nouveau %} <span class="tag tag--lime">Nouveau</span>{% endif %}</h1>
+    <ul class="facts">
+      <li><span>Durée</span><strong>{{ formation.duree_semaines }} semaines ({{ formation.duree_mois }} mois)</strong></li>
+      <li><span>Rythme</span><strong>{{ formation.seances_par_semaine }} séances / semaine</strong></li>
+      <li><span>Volume</span><strong>{{ formation.volume_horaire }} h</strong></li>
+      <li><span>Format</span><strong>En ligne ou présentiel</strong></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--dark section--flush">
+  <div class="container detail">
+    <div class="detail__body">
+      <span class="tag tag--outline">Objectif</span>
+      <p class="lead">{{ formation.objectif }}</p>
+
+      <span class="tag tag--outline">Public ciblé</span>
+      <ul class="checklist">
+        {% for p in formation.publics %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+    </div>
+
+    <aside class="pricebox">
+      <h2>Tarifs</h2>
+      <dl>
+        <div><dt>Étudiant / débutant</dt><dd>{{ formation.prix_etudiant|intcomma }} FCFA{% if formation.tarif_mensuel %}<small> / mois</small>{% endif %}</dd></div>
+        <div><dt>Professionnel</dt><dd>{{ formation.prix_professionnel|intcomma }} FCFA{% if formation.tarif_mensuel %}<small> / mois</small>{% endif %}</dd></div>
+        <div class="pricebox__fee"><dt>Frais d'inscription</dt><dd>{{ formation.frais_etudiant|intcomma }} FCFA</dd></div>
+      </dl>
+      <p class="pricebox__note">Frais d'inscription déduits du solde à payer.{% if cohorte %} {% if not cohorte.date_debut %}Prochaine rentrée : {{ cohorte.nom }}, date annoncée prochainement.{% elif cohorte.a_demarre %}{{ cohorte.nom }} démarrée le {{ cohorte.date_debut|date:"j F Y" }}.{% else %}Prochaine rentrée : {{ cohorte.nom }}, le {{ cohorte.date_debut|date:"j F Y" }}.{% endif %}{% endif %}</p>
+      <a class="btn btn--lime btn--block" href="{% url 'inscriptions:inscription' %}?formation={{ formation.slug }}">S'inscrire à cette formation</a>
+      <a class="btn btn--ghost btn--block" href="{{ site.whatsapp_url }}?text={{ 'Bonjour, je souhaite des informations sur la formation '|add:formation.titre|urlencode }}" target="_blank" rel="noopener">Poser une question sur WhatsApp</a>
+    </aside>
+  </div>
+</section>
+
+{% if autres %}
+<section class="section section--ink2">
+  <div class="container">
+    <span class="tag tag--outline">Dans le même pôle</span>
+    <h2 class="display">À découvrir aussi</h2>
+    <div class="grid grid--3">
+      {% for formation in autres %}{% include "partials/formation_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

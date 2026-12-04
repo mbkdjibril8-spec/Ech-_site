@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Page introuvable{% endblock %}
+{% block content %}
+<section class="page-head page-head--center">
+  <div class="container">
+    <span class="tag tag--dark">Erreur 404</span>
+    <h1 class="display">Cette page n'existe pas.</h1>
+    <p class="lead">Le lien est peut-être ancien. Retrouvez toutes nos formations dans le catalogue.</p>
+    <div class="cta__actions">
+      <a class="btn btn--dark" href="{% url 'formations:catalogue' %}">Voir les formations</a>
+      <a class="btn btn--ghost-dark" href="{% url 'core:accueil' %}">Accueil</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

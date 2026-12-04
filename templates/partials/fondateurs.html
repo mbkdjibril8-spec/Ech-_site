@@ -1,0 +1,30 @@
+{% if fondateurs %}
+<section class="section section--dark" id="fondateurs">
+  <div class="container">
+    <span class="tag tag--outline">L'équipe fondatrice</span>
+    <h2 class="display">Ceux qui portent <em>Echelonne</em></h2>
+    <div class="founders">
+      {% for f in fondateurs %}
+      <article class="founder reveal">
+        <div class="founder__photo">
+          {% if f.photo %}
+            <img src="{{ f.photo.url }}" alt="Portrait de {{ f.nom }}" loading="lazy">
+          {% else %}
+            <span aria-hidden="true">{{ f.initiales }}</span>
+          {% endif %}
+        </div>
+        <div class="founder__body">
+          <span class="tag tag--lime">{{ f.role }}</span>
+          <h3>{{ f.nom }}</h3>
+          <ul class="founder__titles">
+            {% for t in f.liste_titres %}<li>{{ t }}</li>{% endfor %}
+          </ul>
+          {% if f.presentation %}<p>{{ f.presentation|linebreaksbr }}</p>{% endif %}
+          {% if f.linkedin %}<a class="founder__link" href="{{ f.linkedin }}" target="_blank" rel="noopener">LinkedIn →</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

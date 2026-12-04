@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}À propos{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <span class="tag tag--dark">À propos</span>
+    <h1 class="display">Un cabinet de formation<br>proche du terrain.</h1>
+    <p class="lead">{{ site.slogan }}</p>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container about">
+    <img class="reveal" src="{% static 'img/photo-6.jpg' %}" alt="Formateur d'Echelonne Sénégal en séance" width="1280" height="1920" loading="lazy">
+    <div>
+      <h2 class="display"><em>Notre mission</em></h2>
+      <p class="lead">Echelonne Sénégal accompagne étudiants, débutants et professionnels vers des compétences directement utilisables : tenir une comptabilité, maîtriser un logiciel de gestion, vendre, communiquer en ligne ou tirer parti de l'intelligence artificielle.</p>
+      <p>Nos cohortes sont volontairement à taille humaine. Les cours se déroulent en salle à Keur Massar ou en ligne en direct, à raison de deux séances par semaine, et chaque parcours se conclut par une attestation de participation.</p>
+      <a class="btn btn--lime" href="{% url 'formations:catalogue' %}">Découvrir les formations</a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/fondateurs.html" %}
+
+<section class="section">
+  <div class="container">
+    <div class="gallery">
+      <img class="reveal" src="{% static 'img/photo-1.jpg' %}" alt="Participant en séance" loading="lazy" width="1280" height="1920">
+      <img class="reveal" src="{% static 'img/photo-5.jpg' %}" alt="Prise de notes pendant un cours" loading="lazy" width="1280" height="1920">
+      <img class="reveal" src="{% static 'img/photo-7.jpg' %}" alt="Participantes en salle" loading="lazy" width="1280" height="1920">
+      <img class="reveal" src="{% static 'img/photo-8.jpg' %}" alt="Participant concentré sur son travail" loading="lazy" width="1280" height="1920">
+    </div>
+  </div>
+</section>
+
+{% if services %}
+<section class="section section--ink2">
+  <div class="container">
+    <span class="tag tag--outline">Autres services</span>
+    <h2 class="display">Nous accompagnons aussi<br>les <em>entreprises</em>.</h2>
+    <ol class="why">
+      {% for s in services %}
+      <li class="reveal"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h3>{{ s.titre }}</h3>{% if s.description %}<p>{{ s.description }}</p>{% endif %}</div></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

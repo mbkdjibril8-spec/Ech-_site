@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Demande envoyée{% endblock %}
+{% block cta %}{% endblock %}
+
+{% block content %}
+<section class="page-head page-head--center">
+  <div class="container">
+    <span class="tag tag--lime">Demande reçue</span>
+    <h1 class="display">Merci{% if demande %} {{ demande.prenom }}{% endif %} !</h1>
+    {% if demande %}
+    <p class="lead">Votre demande d'inscription à la formation <strong>{{ demande.formation }}</strong> est bien enregistrée. Nous vous rappelons au {{ demande.telephone }} pour confirmer votre place.</p>
+    <p class="note">Frais d'inscription à prévoir : <strong>{{ demande.frais|intcomma }} FCFA</strong> (déduits du solde).</p>
+    {% else %}
+    <p class="lead">Votre demande est bien enregistrée. Nous vous recontactons rapidement.</p>
+    {% endif %}
+    <div class="cta__actions">
+      <a class="btn btn--dark" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener">Confirmer sur WhatsApp</a>
+      <a class="btn btn--ghost-dark" href="{% url 'formations:catalogue' %}">Retour aux formations</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Nos formations{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <span class="tag tag--dark">{% if cohorte %}{{ cohorte.nom }}{% else %}Catalogue{% endif %}</span>
+    <h1 class="display">Nos formations</h1>
+    <p class="lead">Tarif étudiant / débutant ou professionnel, en ligne ou en présentiel. Attestation de participation délivrée en fin de formation.</p>
+    <div class="filters" role="group" aria-label="Filtrer par pôle" data-actif="{{ secteur_actif }}">
+      <button type="button" class="chip" data-filter="">Toutes</button>
+      {% for secteur in secteurs %}<button type="button" class="chip" data-filter="{{ secteur.slug }}">{{ secteur.nom }}</button>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark section--flush">
+  <div class="container">
+    {% for secteur in secteurs %}
+    <div class="secteur" data-secteur="{{ secteur.slug }}" id="{{ secteur.slug }}">
+      <header class="secteur__head">
+        <h2>{{ secteur.nom }}</h2>
+        <p>{{ secteur.accroche }}</p>
+      </header>
+      <div class="grid grid--3">
+        {% for formation in secteur.formations.all %}{% include "partials/formation_card.html" %}{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="tag tag--dark">Grille tarifaire</span>
+    <h2 class="display">Tous les tarifs en un coup d'œil</h2>
+    <div class="table-wrap">
+      <table class="prices">
+        <thead><tr><th>#</th><th>Formation</th><th>Durée</th><th>Étudiant / débutant</th><th>Professionnel</th></tr></thead>
+        {% for secteur in secteurs %}
+        <tbody>
+          <tr class="prices__group"><th colspan="5">{{ secteur.nom }}</th></tr>
+          {% for f in secteur.formations.all %}
+          <tr>
+            <td>{{ f.ordre }}</td>
+            <td><a href="{{ f.get_absolute_url }}">{{ f.titre }}</a>{% if f.est_nouveau %} <span class="tag tag--lime tag--xs">Nouveau</span>{% endif %}</td>
+            <td>{{ f.duree_mois }} mois</td>
+            <td>{{ f.prix_etudiant|intcomma }} FCFA{% if f.tarif_mensuel %} / mois{% endif %}</td>
+            <td>{{ f.prix_professionnel|intcomma }} FCFA{% if f.tarif_mensuel %} / mois{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

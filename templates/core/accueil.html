@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% load static humanize %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero__head">
+    <h1 class="display">Montez en compétences,<br>un échelon à la fois.</h1>
+    <div class="hero__side">
+      <p>Des formations courtes et pratiques en gestion, comptabilité et digital — en ligne ou en salle à Keur Massar.</p>
+      <a class="btn btn--dark" href="{% url 'inscriptions:inscription' %}">{% if cohorte and not cohorte.date_debut %}Se pré-inscrire{% else %}S'inscrire{% endif %}{% if cohorte %} à la {{ cohorte.nom }}{% endif %}</a>
+    </div>
+  </div>
+  <div class="hero__band">
+    <div class="container hero__photos">
+      <img src="{% static 'img/photo-7.jpg' %}" alt="Participantes en salle de formation" width="1280" height="1920" fetchpriority="high">
+      <img src="{% static 'img/photo-6.jpg' %}" alt="Formateur présentant un cours" width="1280" height="1920">
+      <img src="{% static 'img/photo-3.jpg' %}" alt="Participante suivant la formation sur ordinateur" width="1280" height="1920">
+      {% if cohorte %}
+      <div class="hero__badge">
+        <span class="tag tag--lime">{{ cohorte.nom }}</span>
+        <strong>{% if not cohorte.date_debut %}Pré-inscriptions ouvertes{% elif cohorte.a_demarre %}Démarrée le {{ cohorte.date_debut|date:"j F Y" }}{% else %}Démarre le {{ cohorte.date_debut|date:"j F Y" }}{% endif %}</strong>
+        <span>{% if not cohorte.date_debut %}Date de rentrée annoncée prochainement{% elif cohorte.places_limitees %}Places limitées{% endif %}</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark" id="poles">
+  <div class="container split">
+    <div class="split__aside">
+      <span class="tag tag--outline">Nos pôles</span>
+      <h2 class="display">{{ nb_formations }} formations,<br><em>3 pôles</em> de compétences.</h2>
+      <p class="lead">Chaque programme se termine par une attestation de participation.</p>
+      <a class="btn btn--lime" href="{% url 'formations:catalogue' %}">Voir tout le catalogue</a>
+    </div>
+    <div class="split__main">
+      {% for secteur in secteurs %}
+      <a class="pole reveal" href="{% url 'formations:catalogue' %}?secteur={{ secteur.slug }}">
+        <h3>{{ secteur.nom }}</h3>
+        <p>{{ secteur.accroche }}</p>
+        <ul>
+          {% for f in secteur.formations.all %}<li>{{ f.titre }}{% if f.est_nouveau %} <span class="tag tag--lime tag--xs">Nouveau</span>{% endif %}</li>{% endfor %}
+        </ul>
+        <span class="pole__foot">Dès {{ secteur.prix_min|intcomma }} FCFA <span aria-hidden="true">→</span></span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--lime" id="immersion">
+  <div class="container">
+    <div class="immersion">
+      <div>
+        <span class="tag tag--dark">En immersion</span>
+        <h2 class="display">Une séance chez Echelonne, en une minute.</h2>
+      </div>
+      <div class="immersion__side">
+        <p>Petits groupes, ordinateurs ouverts, cas pratiques projetés au tableau : voici à quoi ressemble une formation dans notre salle de Keur Massar.</p>
+        <a class="btn btn--dark" href="{% url 'formations:catalogue' %}">Choisir ma formation</a>
+      </div>
+    </div>
+    <div class="player reveal" data-player>
+      <video src="{% static 'video/echelonne-seance.mp4' %}" poster="{% static 'img/video-poster.jpg' %}"
+             width="1280" height="720" muted loop playsinline preload="none"
+             aria-label="Vidéo : une séance de formation chez Echelonne Sénégal"></video>
+      <button type="button" class="player__btn player__btn--play" data-play aria-label="Lire la vidéo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="player__btn player__btn--sound" data-sound aria-pressed="false" hidden>Activer le son</button>
+    </div>
+  </div>
+</section>
+
+{% if cohorte %}
+<section class="section" id="modalites">
+  <div class="container">
+    <span class="tag tag--dark">Inscriptions {{ cohorte.nom }}</span>
+    <h2 class="display">Deux façons de suivre<br>la formation.</h2>
+    <div class="grid grid--2 modalites">
+      {% if cohorte.en_ligne %}
+      <article class="card card--light reveal">
+        <span class="card__num">01</span>
+        <h3>Formation en ligne</h3>
+        <p>Cours à distance en direct, à suivre depuis chez vous ou votre lieu de travail. Pratique si vous êtes loin de {{ cohorte.lieu }} ou si votre emploi du temps est serré.</p>
+      </article>
+      {% endif %}
+      {% if cohorte.presentiel %}
+      <article class="card card--light reveal">
+        <span class="card__num">02</span>
+        <h3>Formation en présentiel</h3>
+        <p>Cours en salle à {{ cohorte.lieu }}, avec un contact direct avec le formateur et les autres participants. Pour ceux qui préfèrent apprendre sur place.</p>
+      </article>
+      {% endif %}
+    </div>
+    <p class="note">Frais d'inscription : <strong>{{ cohorte.taux_frais_inscription|floatformat:"-2" }} % du coût total</strong> du programme, déduits ensuite du solde.</p>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--ink2" id="pourquoi">
+  <div class="container">
+    <span class="tag tag--outline">Pourquoi nous ?</span>
+    <h2 class="display"><em>L'approche</em> Echelonne</h2>
+    <ol class="why">
+      <li class="reveal"><span>01</span><div><h3>Pratique avant tout</h3><p>Des programmes courts, 2 séances par semaine, centrés sur les outils réellement utilisés en entreprise : Sage, Odoo, Excel, Power BI.</p></div></li>
+      <li class="reveal"><span>02</span><div><h3>Accessible à chacun</h3><p>Un tarif étudiant / débutant et un tarif professionnel, en ligne ou en salle, pour apprendre selon vos moyens et votre rythme.</p></div></li>
+      <li class="reveal"><span>03</span><div><h3>Tourné vers l'emploi</h3><p>Formation accélérée, conseil en gestion et insertion professionnelle : chaque parcours est sanctionné par une attestation.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+{% include "partials/fondateurs.html" %}
+
+{% if services %}
+<section class="section" id="services">
+  <div class="container split split--light">
+    <div class="split__aside">
+      <span class="tag tag--dark">Autres services</span>
+      <h2 class="display">Un cabinet à vos côtés, au-delà de la formation.</h2>
+      <a class="btn btn--dark" href="{% url 'inscriptions:contact' %}">Parler de votre besoin</a>
+    </div>
+    <ul class="services split__main">
+      {% for s in services %}
+      <li class="reveal"><span>{{ forloop.counter|stringformat:"02d" }}</span><div><h3>{{ s.titre }}</h3>{% if s.description %}<p>{{ s.description }}</p>{% endif %}</div></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if temoignages %}
+<section class="section section--dark" id="temoignages">
+  <div class="container center">
+    <span class="tag tag--outline">Témoignages</span>
+    <h2 class="display">Ils ont gravi un échelon</h2>
+    <div class="quotes">
+      {% for t in temoignages %}
+      <figure class="quote reveal">
+        <blockquote>« {{ t.texte }} »</blockquote>
+        <figcaption><strong>{{ t.auteur }}</strong>{% if t.fonction %}<span>{{ t.fonction }}</span>{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <a class="btn btn--ghost quotes__more" href="{% url 'core:temoignages' %}">Tous les témoignages</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

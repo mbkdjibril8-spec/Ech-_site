@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Témoignages{% endblock %}
+{% block description %}Les retours des apprenants passés par les formations d'Echelonne Sénégal.{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <span class="tag tag--dark">Témoignages</span>
+    <h1 class="display">Ils ont gravi<br>un échelon.</h1>
+    <p class="lead">La parole à celles et ceux qui ont suivi nos formations.</p>
+  </div>
+</section>
+
+<section class="section section--dark section--flush">
+  <div class="container">
+    {% if temoignages %}
+    <div class="quotes quotes--page">
+      {% for t in temoignages %}
+      <figure class="quote reveal">
+        <blockquote>« {{ t.texte }} »</blockquote>
+        <figcaption>
+          {% if t.photo %}<img src="{{ t.photo.url }}" alt="" loading="lazy">{% endif %}
+          <div><strong>{{ t.auteur }}</strong>{% if t.fonction %}<span>{{ t.fonction }}</span>{% endif %}</div>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">
+      <span class="empty__mark" aria-hidden="true">“</span>
+      <h2>Les premiers témoignages arrivent bientôt.</h2>
+      <p>Nous recueillons actuellement les retours de nos apprenants. Vous avez suivi une formation chez nous ? Votre avis nous intéresse.</p>
+      <a class="btn btn--lime" href="{{ site.whatsapp_url }}?text={{ 'Bonjour, je souhaite partager mon témoignage sur ma formation.'|urlencode }}" target="_blank" rel="noopener">Partager mon expérience</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

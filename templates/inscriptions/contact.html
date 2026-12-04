@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block cta %}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <span class="tag tag--dark">Contact</span>
+    <h1 class="display">Contactez-nous<br>dès maintenant.</h1>
+  </div>
+</section>
+
+<section class="section section--dark section--flush">
+  <div class="container formwrap">
+    <form method="post" class="form" novalidate>
+      {% csrf_token %}
+      {% for error in form.non_field_errors %}<p class="flash flash--error">{{ error }}</p>{% endfor %}
+      <div class="form__grid">
+        {% include "partials/field.html" with field=form.nom wide=True %}
+        {% include "partials/field.html" with field=form.telephone %}
+        {% include "partials/field.html" with field=form.email %}
+        {% include "partials/field.html" with field=form.sujet wide=True %}
+        {% include "partials/field.html" with field=form.message wide=True %}
+      </div>
+      <div class="hp" aria-hidden="true">{{ form.site_web }}</div>
+      <button class="btn btn--lime" type="submit">Envoyer le message</button>
+    </form>
+
+    <aside class="formaside">
+      <h2>Nos coordonnées</h2>
+      <dl class="coords">
+        <dt>Téléphone</dt>
+        <dd><a href="{{ site.tel_principal_url }}">{{ site.telephone_principal }}</a>{% if site.telephone_secondaire %} / {{ site.telephone_secondaire }}{% endif %}</dd>
+        <dt>E-mail</dt>
+        <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+        <dt>Adresse</dt>
+        <dd>{{ site.adresse }}</dd>
+      </dl>
+      <a class="btn btn--ghost btn--block" href="{{ site.whatsapp_url }}" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}
